@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — Reactieformulier voor organisaties
+- Nieuw: op /recensie kies je eerst "Cliënt of ouder" of "Organisatie of verwijzer".
+- Nieuw: formulier "samenwerking" voor organisaties (samenwerking, effect, afstemming, wensen, aanbevelen); reacties gaan via Brevo naar info@standup-zorg.nl.
+
 ## 2026-12-20 — Recensieformulier
 - Nieuw: pagina /recensie waar (oud-)cliënten een recensie achterlaten, met eigen teamfoto's, portretten en smiley-score. Niet geïndexeerd door zoekmachines.
 - Nieuw: elke recensie wordt via de bestaande Brevo-koppeling direct gemaild naar info@standup-zorg.nl; de inzending staat ook in Netlify Forms (formulier "recensie").

@@ -26,9 +26,10 @@ exports.handler = async function (event) {
   const formulier = payload.form_name || '';
   const d = payload.data || {};
 
-  /* Recensies gaan als mail naar Standup Zorg zelf (vast adres, niet naar de inzender) */
-  if (formulier === 'recensie') {
-    await verstuur(brevoKey, resendKey, ANTWOORD_NAAR, '', recensieOnderwerp(d), recensieMail(d));
+  /* Recensies en reacties van organisaties gaan als mail naar Standup Zorg zelf
+     (vast adres, niet naar de inzender) */
+  if (formulier === 'recensie' || formulier === 'samenwerking') {
+    await verstuur(brevoKey, resendKey, ANTWOORD_NAAR, '', interneOnderwerp(formulier, d), interneMail(formulier, d));
     return ok();
   }
   const email = String(d.email || '').trim();
@@ -121,15 +122,35 @@ async function verstuur(brevoKey, resendKey, email, naam, onderwerp, inhoud) {
   }
 }
 
-function recensieOnderwerp(d) {
+function interneOnderwerp(formulier, d) {
   const kort = v => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 60);
-  return ['Nieuwe recensie', kort(d.contact), kort(d.therapeut)].filter(Boolean).join(' · ');
+  const delen = formulier === 'samenwerking'
+    ? ['Reactie organisatie', kort(d.organisatie), kort(d.samenwerking)]
+    : ['Nieuwe recensie', kort(d.contact), kort(d.therapeut)];
+  return delen.filter(Boolean).join(' · ');
 }
 
-function recensieMail(d) {
+function interneMail(formulier, d) {
   /* Vrije tekst: escapen, regels behouden, lengte begrenzen */
   const tekst = v => esc(String(v || '').trim().slice(0, 5000)).replace(/\n/g, '<br>');
-  const velden = [
+  /* Aangevinkte checkboxes hebben elk een eigen veldnaam met dit voorvoegsel */
+  const lijst = prefix => Object.keys(d).filter(k => k.startsWith(prefix)).map(k => d[k]).join(', ');
+  const gepubliceerd = ['Mag gepubliceerd worden', d.toestemming === 'ja' ? 'Ja' : 'Nee'];
+  const velden = formulier === 'samenwerking' ? [
+    ['Organisatie', d.organisatie],
+    ['Contactpersoon', d.contactpersoon],
+    ['Functie', d.functie],
+    ['Werkt samen met', lijst('met-')],
+    ['Ondersteuning', lijst('vorm-')],
+    ['Samenwerking', d.samenwerking],
+    ['Wat goed gaat', d.goed],
+    ['Effect bij cliënten of team', d.effect],
+    ['Afstemming en verslaglegging', d.afstemming],
+    ['Kan beter', d.beter],
+    ['Wensen', d.wensen],
+    ['Aanbevelen', d.aanbevelen],
+    gepubliceerd
+  ] : [
     ['Naam', d.anoniem === 'anoniem' ? 'Anoniem' : d.naam],
     ['Leeftijd', d.leeftijd],
     ['Therapeut', d.therapeut],
@@ -141,9 +162,10 @@ function recensieMail(d) {
     ['Verbeterpunten', d.verbeterpunten],
     ['Aanraden', d.aanraden],
     ['Waarom', d['aanraden-toelichting']],
-    ['Mag gepubliceerd worden', d.toestemming === 'ja' ? 'Ja' : 'Nee']
+    gepubliceerd
   ];
-  return blok('Nieuwe recensie via de website',
+  const titel = formulier === 'samenwerking' ? 'Nieuwe reactie van een organisatie' : 'Nieuwe recensie via de website';
+  return blok(titel,
     `<table style="border-collapse:collapse;font-size:15px;margin:8px 0">
        ${velden.map(([l, v]) => rij(l, v ? tekst(v) : '', true)).join('')}
      </table>`);

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <meta name="robots" content="noindex">
 <title>Recensie | Standup Zorg</title>
-<meta name="description" content="Vertel ons hoe je therapie, training of coaching bij Standup Zorg ging. Anoniem invullen mag.">
+<meta name="description" content="Vertel ons hoe je therapie, training of coaching bij Standup Zorg ging, of hoe de samenwerking met je organisatie loopt.">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -65,7 +65,7 @@ input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--sage)}
 .rate .opt:hover svg,.rate .opt input:checked+span svg{transform:scale(1.1)}
 .check{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:18px;padding:16px;margin:4px 0 30px}
 .check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--pick);flex:none}
-#msg{color:#b3261e;font-weight:700}
+.msg{color:#b3261e;font-weight:700}
 .done{margin-top:clamp(40px,6vw,80px)}
 .done .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
 .done img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
@@ -75,7 +75,15 @@ footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 32px
 footer b{display:block;font:700 clamp(32px,4.4vw,48px)/1 "Baloo 2",Figtree,sans-serif}
 footer p{margin:6px 0 0}footer a{color:#fff}
 footer .logo{width:96px;height:96px}
-@media(max-width:760px){.hero .wrap,.sec,.done .wrap{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}.sec>img{position:static;aspect-ratio:16/10}.people{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
+.wie{margin-top:clamp(64px,8vw,112px)}
+.kies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.kies .opt>span{border-radius:24px;padding:22px 24px;height:100%}
+.kies b{display:block;font:700 26px/1.1 "Baloo 2",Figtree,sans-serif;margin-bottom:6px}
+#f,#f-org{display:none}
+body:has(#wie-client:checked) #f,body:has(#wie-org:checked) #f-org{display:block}
+.people label.opt input[type=checkbox]:checked+span{background:var(--pick);color:#fff}
+@media(max-width:760px){.kies{grid-template-columns:minmax(0,1fr)}.hero .wrap,.sec,.done .wrap{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}.sec>img{position:static;aspect-ratio:16/10}.people{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.rate .opt>span{font-size:12px}.rate svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -91,13 +99,21 @@ footer .logo{width:96px;height:96px}
  <div>
   <h1>Vertel ons hoe het ging</h1>
   <p>We zijn heel benieuwd naar jouw ervaring met onze ervaringsgerichte ondersteuning. Jouw eerlijke feedback helpt ons om te groeien! Het invullen kost maar 2 minuten van je tijd en je helpt ons en nieuwe cliënten om nog betere zorg op maat te bieden.</p>
-  <a class="btn" href="#over-jou">Begin met invullen</a>
+  <a class="btn" href="#wie">Begin met invullen</a>
  </div>
  <img src="assets/img/recensie/team-bankje.jpg" alt="Sander, Lucinda en Sander van Standup Zorg bij een houten bankje op de heide">
 </div></section>
 
+<section class="wie band" id="wie"><div class="wrap">
+ <h2>Wie vult dit in?</h2>
+ <div class="kies">
+  <label class="opt"><input type="radio" name="wie" id="wie-client" value="client"><span><b>Cliënt of ouder</b>Je kreeg zelf therapie, training of begeleiding, of je kind kreeg dat.</span></label>
+  <label class="opt"><input type="radio" name="wie" id="wie-org" value="org"><span><b>Organisatie of verwijzer</b>Jullie werken met ons samen voor cliënten, leerlingen of een team.</span></label>
+ </div>
+</div></section>
+
 <div class="band"><div class="wrap">
-<form id="f" name="recensie" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<form id="f" class="fm" name="recensie" method="POST" data-netlify="true" netlify-honeypot="bot-field">
  <input type="hidden" name="form-name" value="recensie">
  <p hidden><label>Niet invullen <input name="bot-field"></label></p>
 
@@ -201,7 +217,109 @@ footer .logo{width:96px;height:96px}
    </div>
    <label class="check"><input type="checkbox" id="toestemming" name="toestemming" value="ja"><span>Standup Zorg mag mijn recensie, of een deel ervan, op de website en social media gebruiken. Bij anoniem invullen zonder naam.</span></label>
    <button type="submit">Recensie versturen</button>
-   <p id="msg" role="status"></p>
+   <p class="msg" role="status"></p>
+  </div>
+ </section>
+</form>
+
+<form id="f-org" class="fm" name="samenwerking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+ <input type="hidden" name="form-name" value="samenwerking">
+ <p hidden><label>Niet invullen <input name="bot-field"></label></p>
+
+ <section class="sec" id="organisatie">
+  <img src="assets/img/recensie/dobbelsteen.jpg" alt="Een groene foam dobbelsteen en een rode bal op een tak" loading="lazy">
+  <div>
+   <h2>Over jullie organisatie</h2>
+   <p class="lead">Zodat we weten met wie we samenwerken.</p>
+   <div class="field">
+    <label class="q" for="organisatie-naam">Naam van de organisatie</label>
+    <input type="text" id="organisatie-naam" name="organisatie" autocomplete="organization" required>
+   </div>
+   <div class="field">
+    <label class="q" for="contactpersoon">Je naam</label>
+    <input type="text" id="contactpersoon" name="contactpersoon" autocomplete="name">
+   </div>
+   <div class="field">
+    <label class="q" for="functie">Je functie</label>
+    <input type="text" id="functie" name="functie" placeholder="Bijvoorbeeld begeleider, orthopedagoog of teamleider">
+   </div>
+   <fieldset>
+    <legend>Met wie van ons werken jullie samen?</legend>
+    <div class="people">
+     <label class="opt"><input type="checkbox" name="met-lucinda" value="Lucinda Looijenga"><span><img src="assets/img/recensie/lucinda.jpg" alt=""><i><b>Lucinda Looijenga</b></i></span></label>
+     <label class="opt"><input type="checkbox" name="met-sander-g" value="Sander Gijselhart"><span><img src="assets/img/recensie/sander-g.jpg" alt=""><i><b>Sander Gijselhart</b></i></span></label>
+     <label class="opt"><input type="checkbox" name="met-sander-z" value="Sander Zijdewind"><span><img src="assets/img/recensie/sander-z.jpg" alt=""><i><b>Sander Zijdewind</b></i></span></label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend>Welke ondersteuning bieden we bij jullie?</legend>
+    <div class="pills">
+     <label class="opt"><input type="checkbox" name="vorm-pmt" value="Psychomotorische therapie"><span>Psychomotorische therapie</span></label>
+     <label class="opt"><input type="checkbox" name="vorm-groep" value="Groepstrajecten"><span>Groepstrajecten</span></label>
+     <label class="opt"><input type="checkbox" name="vorm-weerbaarheid" value="Weerbaarheidstraining"><span>Weerbaarheidstraining</span></label>
+     <label class="opt"><input type="checkbox" name="vorm-bewegingsagogie" value="Bewegingsagogie"><span>Bewegingsagogie</span></label>
+     <label class="opt"><input type="checkbox" name="vorm-workshop" value="Workshops of teamcoaching"><span>Workshops of teamcoaching</span></label>
+    </div>
+   </fieldset>
+  </div>
+ </section>
+
+ <section class="sec">
+  <img src="assets/img/recensie/boksen.jpg" alt="Twee mensen oefenen samen met bokshandschoenen en stootkussens op de heide" loading="lazy">
+  <div>
+   <h2>Hoe de samenwerking loopt</h2>
+   <p class="lead">Kies het gezicht dat past, en vertel er iets over.</p>
+   <fieldset>
+    <legend>Hoe vinden jullie de samenwerking?</legend>
+    <p class="hint">Denk aan afstemming, bereikbaarheid, flexibiliteit en verslaglegging.</p>
+    <div class="rate">
+     <label class="opt"><input type="radio" name="samenwerking" value="1 - niet goed" required><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#e8553f" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M17 45Q30 33 43 45" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Niet goed</span></label>
+     <label class="opt"><input type="radio" name="samenwerking" value="2 - matig"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#f08a3c" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M19 43Q30 37 41 43" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Matig</span></label>
+     <label class="opt"><input type="radio" name="samenwerking" value="3 - goed"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#f2d33b" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M18 40H42" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Goed</span></label>
+     <label class="opt"><input type="radio" name="samenwerking" value="4 - heel goed"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#a6d86c" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M19 37Q30 45 41 37" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Heel goed</span></label>
+     <label class="opt"><input type="radio" name="samenwerking" value="5 - uitstekend"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#3fd69b" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M15 35Q30 51 45 35" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Uitstekend</span></label>
+    </div>
+   </fieldset>
+   <div class="field">
+    <label class="q" for="goed">Wat gaat goed in de samenwerking?</label>
+    <textarea id="goed" name="goed" placeholder="Wat waarderen jullie aan onze manier van werken?"></textarea>
+   </div>
+   <div class="field">
+    <label class="q" for="effect">Wat merken jullie bij cliënten, leerlingen of het team?</label>
+    <textarea id="effect" name="effect" placeholder="Veranderingen in gedrag, rust, zelfvertrouwen of sfeer"></textarea>
+   </div>
+   <div class="field">
+    <label class="q" for="afstemming">Hoe verlopen afstemming, evaluaties en verslaglegging?</label>
+    <textarea id="afstemming" name="afstemming" placeholder="Is het duidelijk, op tijd en bruikbaar voor jullie?"></textarea>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <img src="assets/img/recensie/kwartet.jpg" alt="Houten poppetjes met emoties en het Dieren Emotie Kwartet bij een boom" loading="lazy">
+  <div>
+   <h2>Verder samen</h2>
+   <p class="lead">Eerlijke feedback helpt ons de samenwerking nog beter te maken.</p>
+   <div class="field">
+    <label class="q" for="beter">Wat kunnen we beter doen?</label>
+    <textarea id="beter" name="beter" placeholder="Wat had je liever anders gezien?"></textarea>
+   </div>
+   <div class="field">
+    <label class="q" for="wensen">Welke wensen hebben jullie voor de toekomst?</label>
+    <textarea id="wensen" name="wensen" placeholder="Nieuwe trajecten, workshops, andere doelgroepen"></textarea>
+   </div>
+   <fieldset>
+    <legend>Zou je Standup Zorg aanbevelen aan andere organisaties?</legend>
+    <div class="pills">
+     <label class="opt"><input type="radio" name="aanbevelen" value="ja zeker" required><span>Ja, zeker</span></label>
+     <label class="opt"><input type="radio" name="aanbevelen" value="waarschijnlijk wel"><span>Waarschijnlijk wel</span></label>
+     <label class="opt"><input type="radio" name="aanbevelen" value="misschien"><span>Misschien</span></label>
+     <label class="opt"><input type="radio" name="aanbevelen" value="liever niet"><span>Liever niet</span></label>
+    </div>
+   </fieldset>
+   <label class="check"><input type="checkbox" id="toestemming-org" name="toestemming" value="ja"><span>Standup Zorg mag deze reactie, met de naam van onze organisatie, op de website en social media gebruiken.</span></label>
+   <button type="submit">Reactie versturen</button>
+   <p class="msg" role="status"></p>
   </div>
  </section>
 </form>
@@ -210,7 +328,7 @@ footer .logo{width:96px;height:96px}
 <section class="done band" id="done" hidden><div class="wrap">
  <div>
   <h2>Dank je wel</h2>
-  <p>Je recensie is binnen. Fijn dat je de tijd nam om te vertellen hoe het ging. We lezen alles, en nemen het mee.</p>
+  <p>Je antwoorden zijn binnen. Fijn dat je de tijd nam om te vertellen hoe het ging. We lezen alles, en nemen het mee.</p>
   <p class="sign">Lucinda, Sander &amp; Sander</p>
   <p class="meta" id="note" hidden>Dit is een voorbeeldweergave: hier wordt niets verstuurd.</p>
  </div>
@@ -228,22 +346,22 @@ footer .logo{width:96px;height:96px}
 
 <script>
 {
- const f = document.getElementById('f'), naam = document.getElementById('naamveld'),
-       msg = document.getElementById('msg'), done = document.getElementById('done');
+ const done = document.getElementById('done'), forms = document.querySelectorAll('form.fm');
+ const f = document.getElementById('f'), naam = document.getElementById('naamveld');
  const isAnon = () => f.querySelector('[name=anoniem]:checked')?.value === 'anoniem';
  f.addEventListener('change', () => { naam.hidden = isAnon(); if (isAnon()) f.elements.naam.value = ''; });
- f.addEventListener('submit', async e => {
+ for (const form of forms) form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (!f.reportValidity()) return;
-  const b = f.querySelector('button[type=submit]');
+  if (!form.reportValidity()) return;
+  const b = form.querySelector('button[type=submit]'), msg = form.querySelector('.msg');
   b.disabled = true; msg.textContent = '';
   const preview = !!window.claude; // in de Claude-voorbeeldweergave is er geen formulier-backend
   try {
    if (!preview) {
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
     if (!r.ok) throw new Error(r.status);
    }
-   f.hidden = true; done.hidden = false;
+   forms.forEach(x => x.hidden = true); document.getElementById('wie').hidden = true; done.hidden = false;
    document.getElementById('note').hidden = !preview;
    done.scrollIntoView({ block: 'start' });
   } catch {
