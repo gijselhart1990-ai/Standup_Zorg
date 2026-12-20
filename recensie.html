@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="robots" content="noindex">
+<title>Recensie | Standup Zorg</title>
+<meta name="description" content="Vertel ons hoe je therapie, training of coaching bij Standup Zorg ging. Anoniem invullen mag.">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo 2";src:url(assets/fonts/baloo-2-latin-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Figtree;src:url(assets/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(assets/fonts/caveat-latin-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#141d1a);--ink:light-dark(#24332f,#eceee9);--soft:light-dark(#5b6763,#a7b2ad);--title:light-dark(#3e7564,#93cbb8);--sage:#5e9c8a;--pick:light-dark(#3e7564,#5e9c8a);--btn:#cf6a33;--tile:light-dark(#ece6db,#1f2a26);--mint:light-dark(#dcebe4,#22382f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin-inline:auto}
+h1,h2,.btn,button{font-family:"Baloo 2",Figtree,system-ui,sans-serif}
+h1{font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.02em;color:var(--title);margin:0 0 20px}
+h2{font-size:clamp(30px,3.6vw,40px);line-height:1.05;color:var(--title);margin:0 0 8px}
+.top{padding-block:20px 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{width:112px;height:112px;border-radius:50%;background:#fff;display:block}
+.top a{color:var(--ink);font-weight:600}
+.hero{padding-block:24px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:19px;margin:0 0 28px;max-width:30em}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px;display:block}
+.btn,button{display:inline-block;font-weight:700;font-size:19px;background:var(--btn);color:#fff;border:0;border-radius:999px;padding:14px 30px;min-height:54px;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover,button:hover{transform:translateY(-2px)}.btn:active,button:active{transform:scale(.98)}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+button:disabled{opacity:.6;transform:none}
+.meta{color:var(--soft);font-size:15px;margin-top:14px}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(72px,10vw,140px)}
+.sec>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;position:sticky;top:24px}
+.lead{color:var(--soft);margin:0 0 28px}
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend,.q{display:block;font-weight:700;font-size:18px;padding:0;margin-bottom:8px}
+.hint{color:var(--soft);font-size:15px;margin:-4px 0 10px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--tile);border:2px solid transparent;border-radius:14px;padding:12px 14px}
+textarea{min-height:112px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--sage)}
+.field{margin-bottom:30px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opt>span{display:block;background:var(--tile);border-radius:999px;padding:12px 18px;min-height:48px;transition:background .15s,color .15s}
+.opt input:checked+span{background:var(--pick);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--btn);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.people .opt>span{border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:14px;height:100%}
+.people img{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}
+.people i{font-style:normal}
+.people .opt input:checked+span img{outline:3px solid #fff}
+.people b{display:block}.people small{font-size:14px;opacity:.8}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rate .opt>span{border-radius:18px;padding:12px 2px 10px;text-align:center;font-size:14px;line-height:1.2;background:transparent}
+.rate .opt input:checked+span{background:var(--mint);color:var(--ink);font-weight:700}
+.rate svg{display:block;width:56px;height:56px;margin:0 auto 8px;transition:transform .2s,opacity .2s}
+.rate:has(:checked) .opt:not(:has(:checked)) svg{opacity:.4}
+.rate .opt:hover svg,.rate .opt input:checked+span svg{transform:scale(1.1)}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:18px;padding:16px;margin:4px 0 30px}
+.check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--pick);flex:none}
+#msg{color:#b3261e;font-weight:700}
+.done{margin-top:clamp(40px,6vw,80px)}
+.done .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.done img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:28px}
+.sign{font-family:Caveat,cursive;font-size:40px;line-height:1.1;color:var(--title);margin:16px 0 0}
+footer{background:var(--sage);color:#fff;margin-top:clamp(80px,10vw,140px);padding-block:48px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 32px;align-items:center}
+footer b{display:block;font:700 clamp(32px,4.4vw,48px)/1 "Baloo 2",Figtree,sans-serif}
+footer p{margin:6px 0 0}footer a{color:#fff}
+footer .logo{width:96px;height:96px}
+@media(max-width:760px){.hero .wrap,.sec,.done .wrap{grid-template-columns:minmax(0,1fr)}.hero img{order:-1}.sec>img{position:static;aspect-ratio:16/10}.people{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.rate .opt>span{font-size:12px}.rate svg{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top band"><div class="wrap">
+ <img class="logo" src="assets/img/recensie/logo.png" alt="Standup Zorg, therapie, training en coaching">
+ <a href="https://www.standup-zorg.nl">standup-zorg.nl</a>
+</div></header>
+
+<section class="hero band"><div class="wrap">
+ <div>
+  <h1>Vertel ons hoe het ging</h1>
+  <p>We zijn heel benieuwd naar jouw ervaring met onze ervaringsgerichte ondersteuning. Jouw eerlijke feedback helpt ons om te groeien! Het invullen kost maar 2 minuten van je tijd en je helpt ons en nieuwe cliënten om nog betere zorg op maat te bieden.</p>
+  <a class="btn" href="#over-jou">Begin met invullen</a>
+ </div>
+ <img src="assets/img/recensie/team-bankje.jpg" alt="Sander, Lucinda en Sander van Standup Zorg bij een houten bankje op de heide">
+</div></section>
+
+<div class="band"><div class="wrap">
+<form id="f" name="recensie" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+ <input type="hidden" name="form-name" value="recensie">
+ <p hidden><label>Niet invullen <input name="bot-field"></label></p>
+
+ <section class="sec" id="over-jou">
+  <img src="assets/img/recensie/samen-bal.jpg" alt="Twee mensen houden samen een basketbal vast op het zand" loading="lazy">
+  <div>
+   <h2>Over jou</h2>
+   <p class="lead">Zodat we weten bij wie je was. Je naam is niet nodig.</p>
+   <fieldset>
+    <legend>Hoe wil je de recensie achterlaten?</legend>
+    <div class="pills">
+     <label class="opt"><input type="radio" name="anoniem" value="met naam" required><span>Met mijn naam</span></label>
+     <label class="opt"><input type="radio" name="anoniem" value="anoniem"><span>Anoniem</span></label>
+    </div>
+   </fieldset>
+   <div class="field" id="naamveld">
+    <label class="q" for="naam">Je naam</label>
+    <input type="text" id="naam" name="naam" autocomplete="name">
+   </div>
+   <div class="field">
+    <label class="q" for="leeftijd">Leeftijd</label>
+    <p class="hint" id="leeftijd-hint">Vul je dit in voor je kind? Noteer dan de leeftijd van je kind.</p>
+    <input type="number" id="leeftijd" name="leeftijd" inputmode="numeric" min="3" max="110" aria-describedby="leeftijd-hint" style="max-width:140px">
+   </div>
+   <fieldset>
+    <legend>Wie was je therapeut of begeleider?</legend>
+    <div class="people">
+     <label class="opt"><input type="radio" name="therapeut" value="Lucinda Looijenga"><span><img src="assets/img/recensie/lucinda.jpg" alt=""><i><b>Lucinda Looijenga</b><small>Psychomotorisch therapeut</small></i></span></label>
+     <label class="opt"><input type="radio" name="therapeut" value="Sander Gijselhart"><span><img src="assets/img/recensie/sander-g.jpg" alt=""><i><b>Sander Gijselhart</b><small>Psychomotorisch therapeut</small></i></span></label>
+     <label class="opt"><input type="radio" name="therapeut" value="Sander Zijdewind"><span><img src="assets/img/recensie/sander-z.jpg" alt=""><i><b>Sander Zijdewind</b><small>Bewegingsagoog en weerbaarheidstrainer</small></i></span></label>
+     <label class="opt"><input type="radio" name="therapeut" value="Niet vermeld"><span><i><b>Zeg ik liever niet</b><small>Of iemand anders</small></i></span></label>
+    </div>
+   </fieldset>
+  </div>
+ </section>
+
+ <section class="sec">
+  <img src="assets/img/recensie/smileys.jpg" alt="Een rode, gele en groene smiley op een stuk hout" loading="lazy">
+  <div>
+   <h2>Hoe het ging</h2>
+   <p class="lead">Net als in de sessies: kies het gezicht dat past.</p>
+   <fieldset>
+    <legend>Hoe vond je het contact?</legend>
+    <p class="hint">Denk aan betrokkenheid, bereikbaarheid en of je je veilig voelde.</p>
+    <div class="rate">
+     <label class="opt"><input type="radio" name="contact" value="1 - niet goed" required><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#e8553f" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M17 45Q30 33 43 45" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Niet goed</span></label>
+     <label class="opt"><input type="radio" name="contact" value="2 - matig"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#f08a3c" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M19 43Q30 37 41 43" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Matig</span></label>
+     <label class="opt"><input type="radio" name="contact" value="3 - goed"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#f2d33b" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M18 40H42" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Goed</span></label>
+     <label class="opt"><input type="radio" name="contact" value="4 - heel goed"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#a6d86c" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M19 37Q30 45 41 37" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Heel goed</span></label>
+     <label class="opt"><input type="radio" name="contact" value="5 - uitstekend"><span><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#3fd69b" stroke="#1f1f1f" stroke-width="3"/><circle cx="21" cy="24" r="4.5" fill="#1f1f1f"/><circle cx="39" cy="24" r="4.5" fill="#1f1f1f"/><path d="M15 35Q30 51 45 35" fill="none" stroke="#1f1f1f" stroke-width="4"/></svg>Uitstekend</span></label>
+    </div>
+   </fieldset>
+   <div class="field">
+    <label class="q" for="contact-toelichting">Wil je iets vertellen over het contact?</label>
+    <textarea id="contact-toelichting" name="contact-toelichting" placeholder="Wat maakte het fijn, of juist lastig?"></textarea>
+   </div>
+   <div class="field">
+    <label class="q" for="aanpak">Welke aanpak paste bij jou?</label>
+    <textarea id="aanpak" name="aanpak" placeholder="Oefeningen, spel, gesprekken, het tempo, buiten of binnen"></textarea>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <img src="assets/img/recensie/basketbal.jpg" alt="Een basketbal op een berijpte boomstam op de heide" loading="lazy">
+  <div>
+   <h2>Wat je meeneemt</h2>
+   <p class="lead">Wat je hebt ontdekt, en wat er nog bij je is.</p>
+   <div class="field">
+    <label class="q" for="geleerd">Wat heb je geleerd?</label>
+    <textarea id="geleerd" name="geleerd" placeholder="Over jezelf, je lijf, je grenzen of hoe je reageert"></textarea>
+   </div>
+   <div class="field">
+    <label class="q" for="bijgebleven">Wat is je het meest bijgebleven?</label>
+    <textarea id="bijgebleven" name="bijgebleven" placeholder="Een moment, een oefening of een zin die je nog weet"></textarea>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec">
+  <img src="assets/img/recensie/stop.jpg" alt="Een man houdt zijn hand op met het woord stop erop geschreven" loading="lazy">
+  <div>
+   <h2>Zeg het gerust</h2>
+   <p class="lead">Eerlijke feedback helpt ons beter worden. We kunnen het hebben.</p>
+   <div class="field">
+    <label class="q" for="verbeterpunten">Wat kan je therapeut of begeleider beter doen?</label>
+    <textarea id="verbeterpunten" name="verbeterpunten" placeholder="Wat had je liever anders gezien?"></textarea>
+   </div>
+   <fieldset>
+    <legend>Zou je deze ondersteuning aan iemand anders aanraden?</legend>
+    <div class="pills">
+     <label class="opt"><input type="radio" name="aanraden" value="ja zeker" required><span>Ja, zeker</span></label>
+     <label class="opt"><input type="radio" name="aanraden" value="waarschijnlijk wel"><span>Waarschijnlijk wel</span></label>
+     <label class="opt"><input type="radio" name="aanraden" value="misschien"><span>Misschien</span></label>
+     <label class="opt"><input type="radio" name="aanraden" value="liever niet"><span>Liever niet</span></label>
+    </div>
+   </fieldset>
+   <div class="field">
+    <label class="q" for="aanraden-toelichting">Waarom wel of niet?</label>
+    <textarea id="aanraden-toelichting" name="aanraden-toelichting" placeholder="Aan wie zou je het aanraden?"></textarea>
+   </div>
+   <label class="check"><input type="checkbox" id="toestemming" name="toestemming" value="ja"><span>Standup Zorg mag mijn recensie, of een deel ervan, op de website en social media gebruiken. Bij anoniem invullen zonder naam.</span></label>
+   <button type="submit">Recensie versturen</button>
+   <p id="msg" role="status"></p>
+  </div>
+ </section>
+</form>
+</div></div>
+
+<section class="done band" id="done" hidden><div class="wrap">
+ <div>
+  <h2>Dank je wel</h2>
+  <p>Je recensie is binnen. Fijn dat je de tijd nam om te vertellen hoe het ging. We lezen alles, en nemen het mee.</p>
+  <p class="sign">Lucinda, Sander &amp; Sander</p>
+  <p class="meta" id="note" hidden>Dit is een voorbeeldweergave: hier wordt niets verstuurd.</p>
+ </div>
+ <img src="assets/img/recensie/team-heide.jpg" alt="Het team van Standup Zorg staat lachend op de winterse heide">
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <img class="logo" src="assets/img/recensie/logo.png" alt="">
+ <div>
+  <b>Standup Zorg</b>
+  <p>Wij staan op waar anderen blijven zitten.</p>
+  <p><a href="mailto:info@standup-zorg.nl">info@standup-zorg.nl</a> · <a href="tel:+31657023674">06 570 236 74</a> · <a href="https://www.standup-zorg.nl">standup-zorg.nl</a></p>
+ </div>
+</div></footer>
+
+<script>
+{
+ const f = document.getElementById('f'), naam = document.getElementById('naamveld'),
+       msg = document.getElementById('msg'), done = document.getElementById('done');
+ const isAnon = () => f.querySelector('[name=anoniem]:checked')?.value === 'anoniem';
+ f.addEventListener('change', () => { naam.hidden = isAnon(); if (isAnon()) f.elements.naam.value = ''; });
+ f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!f.reportValidity()) return;
+  const b = f.querySelector('button[type=submit]');
+  b.disabled = true; msg.textContent = '';
+  const preview = !!window.claude; // in de Claude-voorbeeldweergave is er geen formulier-backend
+  try {
+   if (!preview) {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+    if (!r.ok) throw new Error(r.status);
+   }
+   f.hidden = true; done.hidden = false;
+   document.getElementById('note').hidden = !preview;
+   done.scrollIntoView({ block: 'start' });
+  } catch {
+   msg.textContent = 'Versturen lukte niet. Probeer het later nog eens, of mail je antwoorden naar info@standup-zorg.nl.';
+   b.disabled = false;
+  }
+ });
+}
+</script>
+</body>
+</html>

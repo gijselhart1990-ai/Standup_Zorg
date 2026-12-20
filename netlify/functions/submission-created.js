@@ -25,6 +25,12 @@ exports.handler = async function (event) {
 
   const formulier = payload.form_name || '';
   const d = payload.data || {};
+
+  /* Recensies gaan als mail naar Standup Zorg zelf (vast adres, niet naar de inzender) */
+  if (formulier === 'recensie') {
+    await verstuur(brevoKey, resendKey, ANTWOORD_NAAR, '', recensieOnderwerp(d), recensieMail(d));
+    return ok();
+  }
   const email = String(d.email || '').trim();
   /* Ingekort: deze mail gaat naar een adres dat iedereen kan invullen,
      dus er mag zo min mogelijk vrije tekst van de inzender in terechtkomen. */
@@ -78,6 +84,12 @@ exports.handler = async function (event) {
     return ok(); /* onbekend formulier: niets doen */
   }
 
+  await verstuur(brevoKey, resendKey, email, naam, onderwerp, inhoud);
+
+  return ok();
+};
+
+async function verstuur(brevoKey, resendKey, email, naam, onderwerp, inhoud) {
   try {
     if (brevoKey) {
       await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -105,11 +117,37 @@ exports.handler = async function (event) {
       });
     }
   } catch (err) {
-    /* Bevestiging mislukt: Standup Zorg heeft de inzending al binnen via Netlify Forms */
+    /* Mail mislukt: de inzending staat altijd nog in Netlify Forms */
   }
+}
 
-  return ok();
-};
+function recensieOnderwerp(d) {
+  const kort = v => String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 60);
+  return ['Nieuwe recensie', kort(d.contact), kort(d.therapeut)].filter(Boolean).join(' · ');
+}
+
+function recensieMail(d) {
+  /* Vrije tekst: escapen, regels behouden, lengte begrenzen */
+  const tekst = v => esc(String(v || '').trim().slice(0, 5000)).replace(/\n/g, '<br>');
+  const velden = [
+    ['Naam', d.anoniem === 'anoniem' ? 'Anoniem' : d.naam],
+    ['Leeftijd', d.leeftijd],
+    ['Therapeut', d.therapeut],
+    ['Contact', d.contact],
+    ['Over het contact', d['contact-toelichting']],
+    ['Aanpak die paste', d.aanpak],
+    ['Geleerd', d.geleerd],
+    ['Meest bijgebleven', d.bijgebleven],
+    ['Verbeterpunten', d.verbeterpunten],
+    ['Aanraden', d.aanraden],
+    ['Waarom', d['aanraden-toelichting']],
+    ['Mag gepubliceerd worden', d.toestemming === 'ja' ? 'Ja' : 'Nee']
+  ];
+  return blok('Nieuwe recensie via de website',
+    `<table style="border-collapse:collapse;font-size:15px;margin:8px 0">
+       ${velden.map(([l, v]) => rij(l, v ? tekst(v) : '', true)).join('')}
+     </table>`);
+}
 
 function ok() { return { statusCode: 200, body: 'ok' }; }
 

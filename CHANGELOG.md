@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-20 — Recensieformulier
+- Nieuw: pagina /recensie waar (oud-)cliënten een recensie achterlaten, met eigen teamfoto's, portretten en smiley-score. Niet geïndexeerd door zoekmachines.
+- Nieuw: elke recensie wordt via de bestaande Brevo-koppeling direct gemaild naar info@standup-zorg.nl; de inzending staat ook in Netlify Forms (formulier "recensie").
+- Fonts Baloo 2 en Caveat self-hosted toegevoegd.
+
 ## 2026-07-10 — Volledige upgrade (redesign/standup-zorg-upgrade)
 - Nieuw: statische multi-page site (11 pagina's + 404) ter vervanging van de Wix-frontend.
 - Nieuw: aparte dienstpagina's (PMT, Weerbaarheid, Bewegingsagogie, Coaching) met traject, kosten, vergoeding en zichtbare FAQ.
