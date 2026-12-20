@@ -226,7 +226,7 @@ body:has(#wie-client:checked) #f,body:has(#wie-org:checked) #f-org{display:block
  <input type="hidden" name="form-name" value="samenwerking">
  <p hidden><label>Niet invullen <input name="bot-field"></label></p>
 
- <section class="sec" id="organisatie">
+ <section class="sec">
   <img src="assets/img/recensie/dobbelsteen.jpg" alt="Een groene foam dobbelsteen en een rode bal op een tak" loading="lazy">
   <div>
    <h2>Over jullie organisatie</h2>
@@ -347,6 +347,12 @@ body:has(#wie-client:checked) #f,body:has(#wie-org:checked) #f-org{display:block
 <script>
 {
  const done = document.getElementById('done'), forms = document.querySelectorAll('form.fm');
+  // Link uit de mail (/recensie#client of #organisatie) zet de juiste keuze alvast aan
+ const kies = () => {
+  const id = { '#client': 'wie-client', '#organisatie': 'wie-org' }[location.hash];
+  if (id) document.getElementById(id).checked = true;
+ };
+ kies(); addEventListener('hashchange', kies);
  const f = document.getElementById('f'), naam = document.getElementById('naamveld');
  const isAnon = () => f.querySelector('[name=anoniem]:checked')?.value === 'anoniem';
  f.addEventListener('change', () => { naam.hidden = isAnon(); if (isAnon()) f.elements.naam.value = ''; });

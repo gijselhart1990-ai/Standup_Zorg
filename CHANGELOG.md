@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-20 — Directe links per doelgroep
+- /recensie#client en /recensie#organisatie zetten de juiste keuze (cliënt of organisatie) alvast aan.
+
 ## 2026-12-20 — Reactieformulier voor organisaties
 - Nieuw: op /recensie kies je eerst "Cliënt of ouder" of "Organisatie of verwijzer".
 - Nieuw: formulier "samenwerking" voor organisaties (samenwerking, effect, afstemming, wensen, aanbevelen); reacties gaan via Brevo naar info@standup-zorg.nl.
